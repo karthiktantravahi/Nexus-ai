@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import compression from "compression";
+import apiRoutes from "./api/v1/routes/index.js";
 
 const app = express();
 
@@ -39,5 +40,7 @@ app.get("/api/v1/health", (req, res) => {
     message: "Server is healthy",
   });
 });
+
+app.use("/api/v1", apiRoutes);
 
 export default app;
