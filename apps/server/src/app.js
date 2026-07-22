@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import compression from "compression";
+
 import apiRoutes from "./api/v1/routes/index.js";
 
 const app = express();
@@ -30,17 +31,12 @@ app.use(compression());
    Routes
 -------------------------- */
 
+// Root Route
 app.get("/", (req, res) => {
   res.send("Welcome to Nexus AI API 🚀");
 });
 
-app.get("/api/v1/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Server is healthy",
-  });
-});
-
+// API Routes
 app.use("/api/v1", apiRoutes);
 
 export default app;
