@@ -1,9 +1,7 @@
-export const getHealth = (req, res) => {
-  console.log("✅ Health controller executed");
+import { getHealthStatus } from "../services/health.service.js";
 
-  res.status(200).json({
-    success: true,
-    message: "Server is healthy",
-    timestamp: new Date().toISOString(),
-  });
+export const getHealth = (req, res) => {
+  const health = getHealthStatus();
+
+  res.status(200).json(health);
 };
